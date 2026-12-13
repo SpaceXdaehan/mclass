@@ -70,6 +70,7 @@ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ${REMOTE_USER}@$
 ENDSSH
 """
                 }
+            }
         }
     }
 }
