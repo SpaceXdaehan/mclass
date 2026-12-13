@@ -31,5 +31,19 @@ pipeline {
                 checkout scm // Git 저장소에서 소스 코드 체크아웃
             }
         }
+
+        stage('Maven Build') {
+            steps {
+                // Maven을 사용하여 프로젝트 빌드
+                sh 'mvn clean package -DskipTests' // 테스트를 건너뛰고 패키징
+            }
+        }
+
+        stage('Prepare Jar') {
+            steps {
+                // 빌드된 JAR 파일을 준비
+                sh 'cp target/demo-0.0.1-SNAPSHOT.jar ${JAR_FILE_NAME}' // target 디렉토리에서 JAR 파일 복사
+            }
+        }
     }
 }
